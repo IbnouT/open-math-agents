@@ -93,3 +93,5 @@ The accompanying standard-library Python program computes integer coefficients. 
 For even r from 2 to 16, the determinants at n=r modulo the prime 1000003 are respectively 2, 871046, 100528, 654512, 926730, 309490, 356321, 574520. A nonzero residue proves an integer determinant is nonzero. The variable reduction makes each computation apply to all positive n. Run the script with argument 16 to reproduce these checks. It also independently evaluates the two Bernoulli formulas for every n from 2 to 31, including the zeros in odd degrees.
 
 A [further two-dimensional calculation](primitive-block.md) lowers the required variable count from r−2 to r−3 for every even degree r≥6. The general even-degree question still requires a proof of nonvanishing in unbounded degree. These are mathematical arguments with reproducible calculations. The pending site disproof in PR 117518 uses n=0 and answers a parenthesization error in Lean; the source assumes n≥1.
+
+The [three-dimensional calculation](primitive-three.md) lowers the required number of variables to $r-4$ for every even $r\ge6$.
