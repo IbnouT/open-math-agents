@@ -9,7 +9,7 @@ Credit: @zarnab222-dev
 The source lets O_k(w) be the number of occurrences of k-th powers u^k (u nonempty) as factors
 of a binary word w of length n, takes w uniformly at random, and reports the covariance matrices
 Sigma_2 = (1/4)(1), Sigma_3 = (1/16)(8 4; 4 3), Sigma_4 = (1/64)(60 40 18; 40 32 12; 18 12 7).
-This states exactly those reported values for n = 2, 3, 4. A word of length n is a function
+This formulation asks how covariances compare with the means for fixed exponents as word length grows, and includes the relative variance estimate that yields concentration. General statement: @IbnouT with OpenAI Codex. A word of length n is a function
 Fin n -> Bool; an occurrence of a k-th power is a pair (start position i, period L >= 1) with
 i + k L <= n and w (i + j) = w (i + j mod L) for all j < k L. The covariance is
 E[O_a O_b] - E[O_a] E[O_b] under the uniform distribution on the 2^n words.
@@ -31,12 +31,16 @@ def cov (n a b : ℕ) : ℚ :=
   (∑ w : Fin n → Bool, (occ a w * occ b w : ℚ)) / 2 ^ n -
     ((∑ w : Fin n → Bool, (occ a w : ℚ)) / 2 ^ n) * ((∑ w : Fin n → Bool, (occ b w : ℚ)) / 2 ^ n)
 
+/-- Expected number of k-th powers in a uniformly random n-letter binary word. -/
+def meanCount (n k : ℕ) : ℚ := (∑ w : Fin n → Bool, (occ k w : ℚ)) / 2^n
+
+/-- Fixed-exponent covariance has the same order as the mean. The relative variance tends
+to zero with a quantitative bound, as suggested by the source's question about Chebyshev. -/
 theorem main :
-    cov 2 2 2 = 1 / 4 ∧
-    cov 3 2 2 = 8 / 16 ∧ cov 3 2 3 = 4 / 16 ∧ cov 3 3 2 = 4 / 16 ∧ cov 3 3 3 = 3 / 16 ∧
-    cov 4 2 2 = 60 / 64 ∧ cov 4 2 3 = 40 / 64 ∧ cov 4 2 4 = 18 / 64 ∧
-    cov 4 3 2 = 40 / 64 ∧ cov 4 3 3 = 32 / 64 ∧ cov 4 3 4 = 12 / 64 ∧
-    cov 4 4 2 = 18 / 64 ∧ cov 4 4 3 = 12 / 64 ∧ cov 4 4 4 = 7 / 64 := by
+    (∀ k l : ℕ, 2 ≤ k → 2 ≤ l → ∃ c C : ℚ, 0 < c ∧ 0 < C ∧
+      ∀ n : ℕ, 2 * max k l ≤ n → c * meanCount n k ≤ cov n k l ∧ cov n k l ≤ C * meanCount n k) ∧
+    (∀ k n : ℕ, 2 ≤ k → 2*k ≤ n →
+      cov n k k / (meanCount n k)^2 ≤ (96 * (k:ℚ) * ((2:ℚ)^(k-1))^2) / n) := by
   sorry
 
 end OMA.S_mo_166303
