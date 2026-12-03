@@ -1,0 +1,17 @@
+{
+  "file": "proofs/mo-166303.lean",
+  "type": "proof",
+  "problem": "mo-166303",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_mo_166303",
+  "errors": [],
+  "target": "type_of% @OMA.S_mo_166303.main",
+  "decl": "OMA.S_mo_166303.main",
+  "prerequisite": "statements/mo-166303.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA_AUDIT_f389973fe53923cb10125bbad610a0e8\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
